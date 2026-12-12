@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import { operationsHeroData } from '../../data/operations.js';
+import { siteImages } from '../../utils/images.js';
+---
+<section aria-label="Origen y Brasas" class="relative w-full min-h-112 md:min-h-128 flex items-end overflow-hidden border-b border-border">
+  <Image
+    src={siteImages.hero}
+    alt="Brasas encendidas y parrilla de hierro en Nina"
+    class="absolute inset-0 w-full h-full object-cover"
+    loading="eager"
+  />
+  <div class="absolute inset-0 bg-primary/65" aria-hidden="true"></div>
+  <Container class="relative z-10 py-16 md:py-24">
+    <div class="max-w-2xl flex flex-col gap-5">
+      <h1 data-hero-animate class="font-heading text-3xl md:text-4xl font-light uppercase tracking-[0.18em] leading-tight text-bg-main">
+        {operationsHeroData.title}
+      </h1>
+      <p data-hero-animate class="text-sm md:text-base font-light leading-relaxed text-bg-surface">
+        {operationsHeroData.description}
+      </p>
+    </div>
+  </Container>
+</section>

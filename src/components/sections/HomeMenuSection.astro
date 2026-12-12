@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { homeMenuCategories, homeMenuNote } from '../../data/home.js';
+import { siteImages } from '../../utils/images.js';
+---
+<section id="propuesta" data-scroll-section class="w-full border-b border-border bg-bg-main">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+    <!-- Columna Izquierda (50%): Dos listas clave-valor consecutivas + enlace a carta + nota -->
+    <div data-scroll-item class="p-8 md:p-16 lg:p-20 flex flex-col justify-between gap-10 bg-bg-surface">
+      <div class="flex flex-col gap-10">
+        {homeMenuCategories.map((group) => (
+          <div class="flex flex-col gap-4">
+            <h2 class="font-heading text-lg md:text-xl font-light uppercase tracking-[0.16em] text-primary border-b border-border pb-3">
+              {group.title}
+            </h2>
+            <ul class="flex flex-col divide-y divide-border">
+              {group.items.map((item) => (
+                <li class="py-3 flex items-baseline justify-between gap-4">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="text-sm md:text-base font-normal text-primary">{item.name}</span>
+                    {item.detail && (
+                      <span class="text-xs font-light text-secondary">{item.detail}</span>
+                    )}
+                  </div>
+                  <span class="text-sm font-light text-primary shrink-0">{item.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="flex flex-col gap-4 pt-4 border-t border-border">
+        <a
+          href="/carta"
+          class="inline-block w-fit text-sm font-light uppercase tracking-[0.16em] text-primary border-b border-primary pb-0.5 hover:text-accent hover:border-accent motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          Explorar la Carta Completa →
+        </a>
+        <p class="text-xs font-light leading-relaxed text-secondary">
+          {homeMenuNote}
+        </p>
+      </div>
+    </div>
+
+    <!-- Columna Derecha (50%): Fotografía vertical de producto a sangre -->
+    <div data-scroll-item class="aspect-4/5 lg:aspect-auto lg:min-h-160 overflow-hidden bg-bg-surface-elevated">
+      <Image
+        src={siteImages.corte}
+        alt="Bife ancho a las brasas servido en plato de cerámica artesanal"
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>

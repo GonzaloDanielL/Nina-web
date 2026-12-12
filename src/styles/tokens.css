@@ -1,0 +1,37 @@
+/* Tokens de diseño 60-30-10 para Nina — Restaurante de Parrillas */
+/* Tailwind CSS v4 (100% CSS) */
+
+@import "tailwindcss";
+@import "@fontsource/outfit/300.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/plus-jakarta-sans/300.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+
+@theme {
+  /* 60% Fondo Neutro */
+  --color-bg-main: #FAF8F5;
+  /* 30% Superficies y Texto */
+  --color-bg-surface: #F2EFE9;
+  --color-bg-surface-elevated: #EBE6DD;
+  --color-primary: #1C1917;
+  --color-secondary: #57534E;
+  --color-border: #DFD9CE;
+  /* 10% Acento (Brasas / Terracota) */
+  --color-accent: #8C3B2B;
+  --color-accent-hover: #732F22;
+
+  /* Tipografías */
+  --font-heading: "Outfit", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg-main);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-weight: 300;
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import DividerBand from '../components/ui/DividerBand.astro';
+import Icon from '../components/ui/Icon.astro';
+import HomeHeroSection from '../components/sections/HomeHeroSection.astro';
+import HomeTeamSection from '../components/sections/HomeTeamSection.astro';
+import HomePanoramaSection from '../components/sections/HomePanoramaSection.astro';
+import HomeMenuSection from '../components/sections/HomeMenuSection.astro';
+import HomeReservationSection from '../components/sections/HomeReservationSection.astro';
+import HomePrivateSpacesSection from '../components/sections/HomePrivateSpacesSection.astro';
+import { siteMetadata } from '../data/site-config.js';
+---
+<BaseLayout title={siteMetadata.name} description={siteMetadata.description} showFooter={true}>
+  <!-- 1. Cabecera Hero Asimétrica -->
+  <HomeHeroSection />
+
+  <!-- 2. Presentación Corporativa y Equipo -->
+  <HomeTeamSection />
+
+  <!-- 3. Banda Transicional Social Única -->
+  <DividerBand>
+    <div class="px-8 text-center">
+      <a
+        href={siteMetadata.instagramUrl}
+        class="inline-flex items-center gap-2 text-xs font-light uppercase tracking-[0.18em] text-secondary hover:text-accent motion-safe:transition-colors"
+      >
+        <Icon name="instagram" class="w-4 h-4" />
+        <span>Seguinos en {siteMetadata.instagramHandle}</span>
+      </a>
+    </div>
+  </DividerBand>
+
+  <!-- 4. Entorno y Ubicación Panorámica -->
+  <HomePanoramaSection />
+
+  <!-- 5. Banda Social Dividida (50% / 50%) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 border-b border-border bg-bg-main">
+    <div class="p-6 md:p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-border">
+      <a
+        href="/origen-y-brasas"
+        class="inline-flex items-center gap-2 text-xs font-light uppercase tracking-[0.16em] text-primary hover:text-accent motion-safe:transition-colors"
+      >
+        <span>Origen y Brasas</span>
+        <Icon name="arrow-up-right" class="w-4 h-4" />
+      </a>
+    </div>
+    <div class="p-6 md:p-8 flex items-center justify-center gap-8">
+      <a
+        href="/nuestra-cocina"
+        class="text-xs font-light uppercase tracking-[0.16em] text-secondary hover:text-accent motion-safe:transition-colors"
+      >
+        Nuestra Cocina
+      </a>
+      <a
+        href="/carta"
+        class="text-xs font-light uppercase tracking-[0.16em] text-secondary hover:text-accent motion-safe:transition-colors"
+      >
+        Carta Completa
+      </a>
+    </div>
+  </div>
+
+  <!-- 6. Propuesta de Servicios y Tarifas (Carta Destacada) -->
+  <HomeMenuSection />
+
+  <!-- 7. Banda de Distinción Principal -->
+  <DividerBand>
+    <div class="px-8 text-center">
+      <span class="text-xs font-light uppercase tracking-[0.18em] text-secondary">
+        Cortes seleccionados · Cocción sobre carbón y leña · {siteMetadata.location}
+      </span>
+    </div>
+  </DividerBand>
+
+  <!-- 8. Reservas y Condiciones de Atención -->
+  <HomeReservationSection />
+
+  <!-- 9. Banda Doble de Reconocimientos / Enlaces -->
+  <div class="grid grid-cols-1 md:grid-cols-2 border-b border-border bg-bg-surface">
+    <div class="p-6 md:p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-border">
+      <span class="text-xs font-light uppercase tracking-[0.16em] text-secondary">
+        Parrilla Abierta · Servicio de Almuerzo y Cena
+      </span>
+    </div>
+    <div class="p-6 md:p-8 flex items-center justify-center">
+      <span class="text-xs font-light uppercase tracking-[0.16em] text-secondary">
+        Cava Curada y Barra de Autor
+      </span>
+    </div>
+  </div>
+
+  <!-- 10. Espacios Privados y Experiencias Exclusivas -->
+  <HomePrivateSpacesSection />
+
+  <!-- 11. Banner de Acceso a Carta / Galería -->
+  <DividerBand>
+    <div class="px-8 text-center">
+      <a
+        href="/carta"
+        class="font-heading text-lg md:text-xl font-light uppercase tracking-[0.18em] text-primary hover:text-accent motion-safe:transition-colors"
+      >
+        Ver la Carta Completa de Cortes y Barra →
+      </a>
+    </div>
+  </DividerBand>
+
+  <!-- 12. Contacto, Horarios, Mapa y Prensa (renderizado por Footer) -->
+</BaseLayout>

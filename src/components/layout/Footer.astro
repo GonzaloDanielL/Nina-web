@@ -1,0 +1,113 @@
+---
+import Icon from '../ui/Icon.astro';
+import { siteMetadata, scheduleRows } from '../../data/site-config.js';
+
+const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(siteMetadata.mapQuery)}&output=embed`;
+const mapExternalUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteMetadata.mapQuery)}`;
+---
+<footer id="contacto" data-scroll-section class="w-full border-t border-border bg-bg-main">
+  <div class="grid grid-cols-1 lg:grid-cols-2 w-full">
+    <!-- Columna Izquierda (50%): Dirección, teléfono, tabla de horarios, acceso y estacionamiento -->
+    <div data-scroll-item class="p-8 md:p-16 lg:p-20 flex flex-col justify-between gap-12 border-b lg:border-b-0 lg:border-r border-border">
+      <div class="flex flex-col gap-10">
+        <div class="flex flex-col gap-2">
+          <h2 class="font-heading text-lg md:text-xl font-light uppercase tracking-[0.16em] text-primary">
+            {siteMetadata.name}
+          </h2>
+          <p class="text-sm md:text-base font-light text-secondary">
+            {siteMetadata.address} · {siteMetadata.location}
+          </p>
+          <p class="text-sm md:text-base font-light text-primary inline-flex items-center gap-2 pt-1">
+            <Icon name="phone" class="w-4 h-4 text-accent" />
+            <span>{siteMetadata.phone}</span>
+          </p>
+        </div>
+
+        <!-- Tabla de 3 columnas con horarios -->
+        <div class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-border text-xs font-light uppercase tracking-[0.16em] text-secondary">
+                <th class="py-3 pr-4 font-light">Servicio</th>
+                <th class="py-3 px-4 font-light">Días</th>
+                <th class="py-3 pl-4 font-light text-right">Horario</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm font-light text-primary">
+              {scheduleRows.map((row) => (
+                <tr class="border-b border-border">
+                  <td class="py-3 pr-4">{row.service}</td>
+                  <td class="py-3 px-4 text-secondary">{row.days}</td>
+                  <td class="py-3 pl-4 text-right">{row.hours}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col gap-3 text-sm font-light leading-relaxed text-secondary">
+          <p>{siteMetadata.accessNote}</p>
+          <p>{siteMetadata.parkingNote}</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-6 border-t border-border text-xs font-light text-secondary">
+        <span>© {new Date().getFullYear()} {siteMetadata.shortName} Parrillas</span>
+        <span>Fotografía editorial · Lima</span>
+      </div>
+    </div>
+
+    <!-- Columna Derecha (50%): Mitad superior mapa interactivo, mitad inferior prensa y carreras -->
+    <div data-scroll-item class="flex flex-col justify-between">
+      <div class="relative w-full overflow-hidden border-b border-border bg-bg-surface">
+        <iframe
+          src={mapUrl}
+          title="Mapa de ubicación de Nina Restaurante de Parrillas"
+          loading="lazy"
+          class="w-full max-w-full h-72 md:h-80 block border-0"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <a
+          href={mapExternalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-bg-main/95 border border-border text-xs font-light uppercase tracking-[0.14em] text-primary hover:bg-bg-surface motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <Icon name="map-pin" class="w-4 h-4 text-accent" />
+          <span>Ampliar mapa</span>
+        </a>
+      </div>
+
+      <div class="p-8 md:p-16 flex flex-col justify-between gap-10 grow bg-bg-surface">
+        <div class="flex flex-col gap-6">
+          <h3 class="font-heading text-base md:text-lg font-light uppercase tracking-[0.16em] text-primary">
+            Prensa y Carreras
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div class="flex flex-col gap-2">
+              <p class="text-xs font-light uppercase tracking-[0.16em] text-secondary">Prensa y Eventos</p>
+              <p class="text-sm font-light leading-relaxed text-secondary">
+                Consultas editoriales, reseñas y coordinación de eventos privados.
+              </p>
+              <span class="text-sm font-normal text-primary">{siteMetadata.pressEmail}</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <p class="text-xs font-light uppercase tracking-[0.16em] text-secondary">Únete al Equipo</p>
+              <p class="text-sm font-light leading-relaxed text-secondary">
+                Buscamos parrilleros, cocineros y anfitriones con vocación de servicio.
+              </p>
+              <span class="text-sm font-normal text-primary">{siteMetadata.careersEmail}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-border flex items-center justify-between text-xs font-light uppercase tracking-[0.14em] text-secondary">
+          <span>Restaurante de Parrillas · Lima, Perú</span>
+          <a href="/nuestra-cocina" class="text-primary hover:text-accent motion-safe:transition-colors">
+            Nuestra Cocina →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

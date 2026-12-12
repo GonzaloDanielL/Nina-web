@@ -1,0 +1,172 @@
+---
+import Icon from '../ui/Icon.astro';
+import { mainNavigation, secondaryNavigation, siteMetadata } from '../../data/site-config.js';
+---
+<header class="pointer-events-none fixed inset-0 z-30">
+  <!-- Disparador de menú hamburguesa (tercio superior izquierdo) -->
+  <button
+    id="nina-menu-open"
+    type="button"
+    aria-label="Abrir menú de navegación"
+    aria-expanded="false"
+    aria-controls="nina-menu-drawer"
+    class="pointer-events-auto fixed top-6 left-4 md:top-10 md:left-10 z-40 inline-flex items-center justify-center min-h-11 min-w-11 px-3 py-2 bg-bg-main/90 backdrop-blur-sm border border-border text-primary hover:bg-bg-surface motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+  >
+    <Icon name="menu" class="w-5 h-5" />
+    <span class="sr-only">Menú</span>
+  </button>
+
+  <!-- Acción secundaria superior derecha -->
+  <a
+    href="/carta"
+    class="pointer-events-auto fixed top-6 right-4 md:top-10 md:right-10 z-40 inline-flex items-center justify-center min-h-11 px-5 py-2 bg-bg-main/90 backdrop-blur-sm border border-border text-xs font-light uppercase tracking-[0.16em] text-primary hover:bg-bg-surface motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+  >
+    Carta
+  </a>
+
+  <!-- Botón flotante de reserva directa (esquina inferior derecha) -->
+  <a
+    href="/#reservas"
+    class="pointer-events-auto fixed bottom-6 right-4 md:bottom-10 md:right-10 z-40 inline-flex items-center justify-center min-h-11 px-6 py-2.5 rounded-sm bg-accent text-bg-main text-xs font-light uppercase tracking-[0.16em] shadow-sm hover:bg-accent-hover active:scale-[0.98] motion-safe:transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+  >
+    Reservar
+  </a>
+
+  <!-- Panel desplegable superior -->
+  <div
+    id="nina-menu-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Navegación principal"
+    class="pointer-events-auto fixed inset-x-0 top-0 z-50 hidden bg-bg-main border-b border-border shadow-md"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-4 w-full max-w-360 mx-auto">
+      <!-- Columna lateral vacía (25% en escritorio, oculta en móvil) -->
+      <div class="hidden md:flex md:col-span-1 border-r border-border p-10 items-start justify-between">
+        <span class="font-heading text-sm font-light uppercase tracking-[0.18em] text-secondary">
+          {siteMetadata.shortName} · {siteMetadata.location}
+        </span>
+      </div>
+
+      <!-- Área principal (75%) -->
+      <div class="col-span-1 md:col-span-3 p-6 md:p-12 flex flex-col gap-10">
+        <div class="flex items-center justify-between border-b border-border pb-4">
+          <span class="font-heading text-lg font-light uppercase tracking-[0.18em] text-primary">
+            {siteMetadata.name}
+          </span>
+          <button
+            id="nina-menu-close"
+            type="button"
+            aria-label="Cerrar menú de navegación"
+            class="inline-flex items-center justify-center min-h-11 min-w-11 border border-border text-primary hover:bg-bg-surface motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+          >
+            <Icon name="close" class="w-5 h-5" />
+          </button>
+        </div>
+
+        <nav aria-label="Menú principal" class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-5">
+          {mainNavigation.map((item) => (
+            <a
+              href={item.href}
+              class="nina-drawer-link py-2 text-base font-light uppercase tracking-[0.16em] text-primary hover:text-accent border-b border-border/60 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {item.label}
+            </a>
+          ))}
+          {secondaryNavigation.slice(0, 2).map((item) => (
+            <a
+              href={item.href}
+              class="nina-drawer-link py-2 text-base font-light uppercase tracking-[0.16em] text-secondary hover:text-accent border-b border-border/60 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 text-xs font-light uppercase tracking-[0.16em] text-secondary">
+          <div class="flex flex-wrap items-center gap-6">
+            <a
+              href={siteMetadata.instagramUrl}
+              class="nina-drawer-link inline-flex items-center gap-2 hover:text-accent motion-safe:transition-colors"
+            >
+              <Icon name="instagram" class="w-4 h-4" />
+              <span>{siteMetadata.instagramHandle}</span>
+            </a>
+            <a href="/#contacto" class="nina-drawer-link hover:text-accent motion-safe:transition-colors">
+              Horarios y Ubicación
+            </a>
+          </div>
+          <span>ES · Lima, Perú</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import gsap from 'gsap';
+
+  const openBtn = document.getElementById('nina-menu-open');
+  const closeBtn = document.getElementById('nina-menu-close');
+  const drawer = document.getElementById('nina-menu-drawer');
+  const drawerLinks = document.querySelectorAll('.nina-drawer-link');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activeTl: gsap.core.Timeline | null = null;
+
+  function toggleMenu(show: boolean) {
+    if (!drawer || !openBtn) return;
+    openBtn.setAttribute('aria-expanded', String(show));
+    activeTl?.kill();
+
+    if (prefersReducedMotion) {
+      drawer.classList.toggle('hidden', !show);
+      if (show) closeBtn?.focus();
+      else openBtn.focus();
+      return;
+    }
+
+    if (show) {
+      drawer.classList.remove('hidden');
+      activeTl = gsap.timeline({
+        onComplete: () => closeBtn?.focus(),
+      });
+      activeTl
+        .fromTo(
+          drawer,
+          { scale: 0, autoAlpha: 0, transformOrigin: 'top left' },
+          { scale: 1, autoAlpha: 1, duration: 0.4, ease: 'power3.out' },
+        )
+        .fromTo(
+          drawerLinks,
+          { y: 12, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.out', stagger: 0.05 },
+          '-=0.2',
+        );
+    } else {
+      activeTl = gsap.timeline({
+        onComplete: () => {
+          drawer.classList.add('hidden');
+          openBtn.focus();
+        },
+      });
+      activeTl.to(drawer, {
+        scale: 0,
+        autoAlpha: 0,
+        transformOrigin: 'top left',
+        duration: 0.25,
+        ease: 'power2.in',
+      });
+    }
+  }
+
+  openBtn?.addEventListener('click', () => toggleMenu(true));
+  closeBtn?.addEventListener('click', () => toggleMenu(false));
+  drawerLinks.forEach((link) => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+      toggleMenu(false);
+    }
+  });
+</script>

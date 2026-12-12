@@ -1,0 +1,32 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import { traceabilityBlock, sustainabilityBlock } from '../../data/operations.js';
+---
+<section data-scroll-section class="w-full py-16 md:py-24 border-b border-border bg-bg-main">
+  <Container>
+    <div class="flex flex-col gap-16 max-w-4xl">
+      <div data-scroll-item class="flex flex-col gap-6 pb-16 border-b border-border">
+        <SectionHeading title={traceabilityBlock.title} />
+        <p class="text-sm md:text-base font-light leading-relaxed text-secondary">
+          {traceabilityBlock.description}
+        </p>
+        <div class="pt-2">
+          <Button href={traceabilityBlock.ctaHref} variant="outline" fullWidth>
+            {traceabilityBlock.ctaLabel}
+          </Button>
+        </div>
+      </div>
+
+      <div data-scroll-item class="flex flex-col gap-6">
+        <SectionHeading title={sustainabilityBlock.title} />
+        <div class="flex flex-col gap-4 text-sm md:text-base font-light leading-relaxed text-secondary">
+          {sustainabilityBlock.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

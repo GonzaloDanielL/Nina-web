@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { OperationPillar } from '../../types/index.js';
+
+interface Props {
+  pillar: OperationPillar;
+  image: ImageMetadata;
+}
+
+const { pillar, image } = Astro.props;
+---
+<article class="group bg-bg-surface border-0 rounded-none p-0 shadow-none h-full flex flex-col justify-between">
+  <div class="flex flex-col">
+    <div class="w-full aspect-video overflow-hidden bg-bg-surface-elevated">
+      <Image
+        src={image}
+        alt={pillar.imageAlt}
+        class="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.02]"
+        loading="lazy"
+      />
+    </div>
+    <div class="p-6 md:p-8 flex flex-col gap-3">
+      <h3 class="font-heading text-base md:text-lg font-light tracking-wide leading-snug text-primary">
+        {pillar.title}
+      </h3>
+      <p class="text-sm md:text-base font-light tracking-normal leading-relaxed text-secondary">
+        {pillar.description}
+      </p>
+    </div>
+  </div>
+  <div class="px-6 md:px-8 pb-6 md:pb-8">
+    <a
+      href={pillar.linkHref}
+      class="inline-block text-sm font-light uppercase tracking-[0.14em] text-primary border-b border-primary pb-0.5 hover:text-accent hover:border-accent motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      {pillar.linkLabel}
+    </a>
+  </div>
+</article>

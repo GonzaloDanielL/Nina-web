@@ -1,0 +1,9 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+<div data-scroll-section class={`w-full border-b border-border bg-bg-main py-6 md:py-8 ${className}`}>
+  <slot />
+</div>

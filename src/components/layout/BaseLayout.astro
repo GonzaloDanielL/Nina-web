@@ -1,0 +1,79 @@
+---
+import '../../styles/tokens.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { siteMetadata } from '../../data/site-config.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showFooter?: boolean;
+}
+
+const {
+  title = siteMetadata.name,
+  description = siteMetadata.description,
+  showFooter = true,
+} = Astro.props;
+
+const pageTitle = title === siteMetadata.name ? title : `${title} | ${siteMetadata.shortName}`;
+---
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="antialiased">
+    <Header />
+    <main id="contenido-principal">
+      <slot />
+    </main>
+    {showFooter && <Footer />}
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const heroItems = document.querySelectorAll('[data-hero-animate]');
+        if (heroItems.length > 0) {
+          gsap.from(heroItems, {
+            y: 24,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            stagger: 0.1,
+            clearProps: 'transform,visibility',
+          });
+        }
+
+        const scrollSections = document.querySelectorAll<HTMLElement>('[data-scroll-section]');
+        scrollSections.forEach((section) => {
+          const explicitItems = section.querySelectorAll('[data-scroll-item]');
+          const targets = explicitItems.length > 0 ? explicitItems : section.children;
+          if (targets.length === 0) return;
+
+          gsap.from(targets, {
+            y: 24,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            stagger: 0.1,
+            clearProps: 'transform,visibility',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 85%',
+              once: true,
+            },
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

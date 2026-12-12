@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  as?: 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+
+const {
+  title,
+  subtitle,
+  align = 'left',
+  as = 'h2',
+  class: className = '',
+} = Astro.props;
+
+const alignClass = align === 'center' ? 'items-center text-center' : 'items-start text-left';
+---
+<div class={`flex flex-col gap-3 ${alignClass} ${className}`}>
+  {as === 'h1' && (
+    <h1 class="font-heading text-3xl md:text-4xl font-light uppercase tracking-[0.18em] leading-tight text-primary">
+      {title}
+    </h1>
+  )}
+  {as === 'h2' && (
+    <h2 class="font-heading text-lg md:text-xl font-light uppercase tracking-[0.16em] leading-snug text-primary">
+      {title}
+    </h2>
+  )}
+  {as === 'h3' && (
+    <h3 class="font-heading text-base md:text-lg font-light tracking-wide leading-snug text-primary">
+      {title}
+    </h3>
+  )}
+  {subtitle && (
+    <p class="max-w-2xl text-sm md:text-base font-light tracking-normal leading-relaxed text-secondary">
+      {subtitle}
+    </p>
+  )}
+</div>

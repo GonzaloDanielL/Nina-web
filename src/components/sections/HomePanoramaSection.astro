@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { homePanoramaData } from '../../data/home.js';
+import { siteImages } from '../../utils/images.js';
+---
+<section aria-label="El salón y la brasa" data-scroll-section class="w-full border-b border-border bg-bg-main">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
+    <!-- Columna Izquierda (67%): Fotografía panorámica del salón principal -->
+    <div data-scroll-item class="md:col-span-8 aspect-16/10 md:aspect-auto md:min-h-144 overflow-hidden bg-bg-surface">
+      <Image
+        src={siteImages.salon}
+        alt={homePanoramaData.imageAlt}
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- Columna Derecha (33%): Titular y párrafo descriptivo -->
+    <div data-scroll-item class="md:col-span-4 flex flex-col justify-center p-8 md:p-14 lg:p-16 bg-bg-main">
+      <SectionHeading title={homePanoramaData.title} />
+      <p class="mt-6 text-sm md:text-base font-light leading-relaxed text-secondary">
+        {homePanoramaData.description}
+      </p>
+    </div>
+  </div>
+</section>

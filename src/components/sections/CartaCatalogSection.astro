@@ -1,0 +1,127 @@
+---
+import Container from '../ui/Container.astro';
+import DishCard from '../cards/DishCard.astro';
+import Icon from '../ui/Icon.astro';
+import { cartaItems, cartaPageMeta } from '../../data/carta.js';
+import { siteImages } from '../../utils/images.js';
+
+const categories = ['Todos', 'Cortes', 'Entradas', 'Acompañamientos', 'Bebidas'] as const;
+---
+<section class="w-full py-16 md:py-24 bg-bg-main">
+  <Container>
+    <div class="pb-12 md:pb-16 text-center">
+      <h1 data-hero-animate class="font-heading text-3xl md:text-4xl font-light uppercase tracking-[0.18em] leading-tight text-primary">
+        {cartaPageMeta.title}
+      </h1>
+      <p data-hero-animate class="mt-4 max-w-xl mx-auto text-sm md:text-base font-light leading-relaxed text-secondary">
+        {cartaPageMeta.description}
+      </p>
+    </div>
+
+    <!-- Barra de utilidades -->
+    <div data-hero-animate class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-border mb-10">
+      <p id="carta-count" class="text-xs font-light uppercase tracking-[0.16em] text-secondary">
+        {cartaItems.length} preparaciones
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div role="group" aria-label="Filtrar por categoría" class="flex flex-wrap items-center gap-2">
+          <Icon name="sliders" class="w-4 h-4 text-secondary mr-1" />
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-category={cat}
+              class={`carta-filter-btn px-4 py-1.5 rounded-full text-xs font-light uppercase tracking-[0.14em] border motion-safe:transition-colors cursor-pointer min-h-9 ${
+                idx === 0
+                  ? 'bg-primary text-bg-main border-primary'
+                  : 'bg-transparent text-primary border-border hover:bg-bg-surface'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <label class="sr-only" for="carta-sort">Ordenar carta</label>
+        <select
+          id="carta-sort"
+          class="min-h-9 px-3 py-1.5 bg-bg-main border border-border text-xs font-light uppercase tracking-[0.14em] text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <option value="default">Orden de la casa</option>
+          <option value="alpha">Nombre (A–Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Cuadrícula 4 columnas en escritorio / carrusel horizontal en móvil -->
+    <div
+      id="carta-grid"
+      data-scroll-section
+      class="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-4 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 md:overflow-visible"
+    >
+      {cartaItems.map((dish) => (
+        <div
+          data-scroll-item
+          class="carta-item w-[85%] sm:w-[70%] shrink-0 snap-center md:w-auto"
+          data-category={dish.category}
+          data-name={dish.name}
+          data-order={dish.orderIndex}
+        >
+          <DishCard dish={dish} image={siteImages[dish.imageKey]} />
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.carta-filter-btn');
+  const sortSelect = document.getElementById('carta-sort') as HTMLSelectElement | null;
+  const grid = document.getElementById('carta-grid');
+  const countEl = document.getElementById('carta-count');
+
+  let activeCategory = 'Todos';
+
+  function updateGrid() {
+    if (!grid) return;
+    const items = Array.from(grid.querySelectorAll<HTMLElement>('.carta-item'));
+    const sortBy = sortSelect?.value ?? 'default';
+
+    items.sort((a, b) => {
+      if (sortBy === 'alpha') {
+        return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'es');
+      }
+      return Number(a.dataset.order ?? 0) - Number(b.dataset.order ?? 0);
+    });
+
+    let visibleCount = 0;
+    items.forEach((el) => {
+      const matches = activeCategory === 'Todos' || el.dataset.category === activeCategory;
+      el.classList.toggle('hidden', !matches);
+      if (matches) visibleCount++;
+      grid.appendChild(el);
+    });
+
+    if (countEl) {
+      countEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'preparación' : 'preparaciones'}`;
+    }
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.category ?? 'Todos';
+      filterBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle('bg-primary', isActive);
+        b.classList.toggle('text-bg-main', isActive);
+        b.classList.toggle('border-primary', isActive);
+        b.classList.toggle('bg-transparent', !isActive);
+        b.classList.toggle('text-primary', !isActive);
+        b.classList.toggle('border-border', !isActive);
+      });
+      updateGrid();
+    });
+  });
+
+  sortSelect?.addEventListener('change', updateGrid);
+</script>

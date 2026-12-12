@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { homePrivateSpacesData } from '../../data/home.js';
+import { siteImages } from '../../utils/images.js';
+---
+<section id="espacios" data-scroll-section class="w-full border-b border-border bg-bg-main">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+    <!-- Columna Izquierda (42%): Fotografía vertical del salón privado -->
+    <div data-scroll-item class="lg:col-span-5 aspect-4/5 lg:aspect-auto lg:min-h-160 overflow-hidden bg-bg-surface">
+      <Image
+        src={siteImages.privado}
+        alt={homePrivateSpacesData.leftImageAlt}
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- Columna Derecha (58%) subdividida en panel editorial (58%) y 2 fotos apiladas (42%) -->
+    <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-0">
+      <div data-scroll-item class="md:col-span-7 p-8 md:p-12 lg:p-16 flex flex-col justify-center gap-12 bg-bg-surface">
+        {homePrivateSpacesData.blocks.map((block, index) => (
+          <div class={`flex flex-col gap-4 ${index > 0 ? 'pt-8 border-t border-border' : ''}`}>
+            <h2 class="font-heading text-lg md:text-xl font-light uppercase tracking-[0.16em] text-primary">
+              {block.title}
+            </h2>
+            <div class="flex flex-col gap-3 text-sm md:text-base font-light leading-relaxed text-secondary">
+              {block.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+            <a
+              href={block.linkHref}
+              class="inline-block w-fit text-sm font-light uppercase tracking-[0.14em] text-primary border-b border-primary pb-0.5 hover:text-accent hover:border-accent motion-safe:transition-colors"
+            >
+              {block.linkLabel}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div data-scroll-item class="md:col-span-5 grid grid-rows-2 gap-0">
+        <div class="overflow-hidden bg-bg-surface-elevated border-b border-border">
+          <Image
+            src={siteImages.barra}
+            alt={homePrivateSpacesData.topRightImageAlt}
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="overflow-hidden bg-bg-surface-elevated">
+          <Image
+            src={siteImages.hero}
+            alt={homePrivateSpacesData.bottomRightImageAlt}
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import CartaCatalogSection from '../components/sections/CartaCatalogSection.astro';
+import { cartaPageMeta } from '../data/carta.js';
+---
+<BaseLayout title={cartaPageMeta.title} description={cartaPageMeta.description} showFooter={false}>
+  <CartaCatalogSection />
+</BaseLayout>

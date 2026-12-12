@@ -1,0 +1,51 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  fullWidth?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  fullWidth = false,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const baseStyles =
+  'inline-flex items-center justify-center rounded-sm font-light uppercase tracking-[0.16em] motion-safe:transition-all motion-safe:duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent disabled:opacity-50 min-h-11 min-w-11 cursor-pointer';
+
+const variantStyles = {
+  primary: 'bg-accent text-bg-main hover:bg-accent-hover shadow-sm',
+  secondary: 'bg-primary text-bg-main hover:opacity-90',
+  outline: 'border border-border bg-transparent text-primary hover:bg-bg-surface',
+  ghost: 'bg-transparent text-primary hover:bg-bg-surface',
+};
+
+const sizeStyles = {
+  sm: 'px-4 py-2 text-xs gap-1.5',
+  md: 'px-6 py-2.5 text-sm gap-2',
+  lg: 'px-8 py-3 text-sm gap-2.5',
+};
+
+const widthClass = fullWidth ? 'w-full' : '';
+const classes = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${widthClass} ${className}`.trim();
+---
+{
+  href ? (
+    <a href={href} class={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}

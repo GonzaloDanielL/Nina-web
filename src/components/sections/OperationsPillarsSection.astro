@@ -1,0 +1,25 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import PillarCard from '../cards/PillarCard.astro';
+import { operationPillars } from '../../data/operations.js';
+import { siteImages } from '../../utils/images.js';
+---
+<section data-scroll-section class="w-full py-16 md:py-24 border-b border-border bg-bg-main">
+  <Container>
+    <div data-scroll-item>
+      <SectionHeading
+        title="Pilares de Nuestra Parrilla"
+        subtitle="Cada etapa del proceso responde a un control técnico y respeto por el producto."
+        class="mb-12"
+      />
+    </div>
+    <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-4 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible">
+      {operationPillars.map((pillar) => (
+        <div data-scroll-item class="w-[85%] sm:w-[70%] shrink-0 snap-center md:w-auto">
+          <PillarCard pillar={pillar} image={siteImages[pillar.imageKey]} />
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>

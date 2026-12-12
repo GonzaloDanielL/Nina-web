@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import AboutHeroSection from '../components/sections/AboutHeroSection.astro';
+import AboutSplitSection from '../components/sections/AboutSplitSection.astro';
+import { aboutSplitBlocks } from '../data/about.js';
+---
+<BaseLayout
+  title="Nuestra Cocina"
+  description="Conoce la filosofía de fuego, el equipo de parrilla y los espacios de Nina en Lima."
+  showFooter={false}
+>
+  <AboutHeroSection />
+  {aboutSplitBlocks.map((block) => (
+    <AboutSplitSection block={block} />
+  ))}
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { homeReservationData } from '../../data/home.js';
+import { siteImages } from '../../utils/images.js';
+---
+<section id="reservas" data-scroll-section class="w-full border-b border-border bg-bg-main">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+    <!-- Columna Izquierda (50%): Fotografía interior a sangre -->
+    <div data-scroll-item class="aspect-4/3 lg:aspect-auto lg:min-h-144 overflow-hidden bg-bg-surface">
+      <Image
+        src={siteImages.salon}
+        alt={homeReservationData.imageAlt}
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- Columna Derecha (50%): Reservas estándar y para grupos -->
+    <div data-scroll-item class="p-8 md:p-16 lg:p-20 flex flex-col justify-center gap-10 bg-bg-main">
+      <div class="flex flex-col gap-4">
+        <h2 class="font-heading text-lg md:text-xl font-light uppercase tracking-[0.16em] text-primary">
+          {homeReservationData.standardTitle}
+        </h2>
+        <a
+          href="#contacto"
+          class="inline-block w-fit text-sm font-light uppercase tracking-[0.14em] text-accent border-b border-accent pb-0.5 hover:opacity-80 motion-safe:transition-opacity"
+        >
+          {homeReservationData.standardLinkLabel}
+        </a>
+        <div class="flex flex-col gap-3 text-sm md:text-base font-light leading-relaxed text-secondary">
+          {homeReservationData.standardPolicies.map((policy) => (
+            <p>{policy}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4 pt-8 border-t border-border">
+        <h3 class="font-heading text-base md:text-lg font-light uppercase tracking-[0.16em] text-primary">
+          {homeReservationData.groupTitle}
+        </h3>
+        <p class="text-sm md:text-base font-light leading-relaxed text-secondary">
+          {homeReservationData.groupDetails}
+        </p>
+        <a
+          href="#contacto"
+          class="inline-block w-fit text-sm font-light uppercase tracking-[0.14em] text-primary border-b border-primary pb-0.5 hover:text-accent hover:border-accent motion-safe:transition-colors"
+        >
+          {homeReservationData.groupLinkLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
